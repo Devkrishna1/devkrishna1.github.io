@@ -55,3 +55,5 @@ export default {async fetch(req,env){
     return json({message:'Your message has been accepted for delivery. Thank you.'});
   }catch{return json({message:'Contact service temporarily unavailable. Please try later or use LinkedIn.'},503)}
 }};
+
+// Redeployment trigger for contact configuration diagnostics.
