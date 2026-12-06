@@ -24,16 +24,6 @@ export default {async fetch(req,env){
   if(!url.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
   if(url.hostname!==HOST)return json({message:'Not found.'},404);
   if(url.pathname==='/api/contact/config'&&req.method==='GET'){
-    // TEMPORARY: boolean-only configuration diagnostics for live Worker logs.
-    // Never log secret values, request headers, IP addresses or enquiry contents.
-    const checks=Object.fromEntries(KEYS.map(k=>[k,typeof env[k]==='string'&&env[k].trim().length>0]));
-    console.info('CONTACT_CONFIG_DIAGNOSTICS',JSON.stringify({
-      enabled:available(env),
-      contactEnabledExact:env.CONTACT_ENABLED==='true',
-      contactEnabledPresent:typeof env.CONTACT_ENABLED==='string'&&env.CONTACT_ENABLED.trim().length>0,
-      rateLimiterAvailable:typeof env.CONTACT_LIMIT?.limit==='function',
-      ...checks
-    }));
     return json({enabled:available(env),siteKey:available(env)?env.TURNSTILE_SITE_KEY:null});
   }
   if(url.pathname!=='/api/contact')return json({message:'Not found.'},404);
@@ -56,4 +46,3 @@ export default {async fetch(req,env){
   }catch{return json({message:'Contact service temporarily unavailable. Please try later or use LinkedIn.'},503)}
 }};
 
-// Redeployment trigger for contact configuration diagnostics.
