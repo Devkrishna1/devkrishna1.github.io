@@ -16,37 +16,19 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-seri
 @media(max-width:760px){.chapter{grid-template-columns:65px minmax(0,1fr);gap:10px}.chapter-marker time{font-size:.68rem;text-align:center;padding:4px 0}.chapter-marker span{width:40px;height:40px}.expertise-card dl{display:block}.expertise-card dd{margin-bottom:18px}.nav nav{flex-wrap:wrap}.hero{min-height:340px}}
 @media(max-width:560px){.hero h1{font-size:clamp(3rem,13vw,4.2rem)}.nav nav{gap:7px}.nav nav a{font-size:.73rem}.chapter-card{padding:18px}.chapter-card .tools span{font-size:.72rem}.chapter-card h3{font-size:1.7rem}.section-head h2{font-size:2.5rem}html{scroll-padding-top:125px}}
 
+/* Release planner */
+#lab[hidden] { display:none }
+.lab-foot { display:flex; flex-wrap:wrap; align-items:center; gap:12px }
 
-
-/* Interactive examples */
-#lab[hidden], .experiment[hidden] { display:none }
-.demo-switch, .lab-actions, .lab-foot { display:flex; flex-wrap:wrap; align-items:center; gap:12px }
-.demo-switch { margin:0 0 16px }
-.demo-switch button, .plain { background:transparent }
-.demo-switch [aria-pressed="true"] { background:var(--ink); color:var(--inverse); border-color:var(--ink) }
 .experiment { padding:10px; display:grid; grid-template-columns: 1fr 1.1fr; gap:10px }
 .demo-intro, .demo-output { min-width:0; padding:clamp(20px,3vw,40px); border-radius:16px }
-.demo-intro { background:var(--sage) }
-#releases .demo-intro { background:var(--lavender) }
+.demo-intro { background:var(--lavender) }
 .demo-intro h3 { font-size:clamp(1.7rem,3.1vw,2.6rem); letter-spacing:-.055em; max-width:18ch; text-wrap:balance }
 .demo-intro>p:not(.eyebrow) { max-width:46ch }
 .demo-output { display:flex; flex-direction:column }
-.stock { display:flex; align-items:center; gap:clamp(12px,2vw,24px); margin:24px 0 }
-.sleeve { width:min(40%,142px) }
-.stock strong, .stock span { display:block; margin:0 }
-.stock strong { font-size:clamp(1.1rem,2.4vw,1.65rem); letter-spacing:-.04em; font-variant-numeric:tabular-nums }
-.plain { border:0; text-decoration:underline; text-underline-offset:4px; font-size:.9rem; padding:8px }
-.ledger { width:100%; border-collapse:collapse; text-align:left; font-size:.94rem; margin:0 0 22px; font-variant-numeric:tabular-nums }
-.ledger th, .ledger td { padding:10px 2px; border-bottom:1px solid var(--line); height:51px }
-.ledger th { color:var(--muted); font-weight:500; font-size:.86rem; height:auto }
-.ledger td:first-child { font:600 .92rem monospace; width:29% }
-.ledger th:last-child, .ledger td:last-child { text-align:right }
-.ledger select { background:var(--card); color:var(--ink); font:inherit; padding:4px 6px; border:1px solid var(--muted); border-radius:7px }
-.ledger select:disabled { opacity:1; border-color:transparent; appearance:none; padding-left:0 }
-.ok, .review, .skipped { font-weight:bold }
-.ledger .ok::before { content:'✓ ' }
-.ledger .review::before { content:'! ' }
-.ledger .skipped { color:var(--muted); font-weight:400 }
+
+.ok, .skipped { font-weight:bold }
+
 .lab-status { margin-top:auto; background:var(--sand); padding:15px 18px; font-size:.92rem; border-radius:14px }
 .lab-foot { justify-content:space-between; color:var(--muted); font-size:.88rem; padding:14px 8px }
 .lab-foot a { font-weight:bold; color:var(--ink) }
@@ -66,16 +48,12 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-seri
   .demo-intro>p:not(.eyebrow) { max-width:none }
 }
 @media(max-width:520px) {
-  .demo-switch { display:grid; grid-template-columns:1fr 1fr; gap:6px }
-  .demo-switch .pill { font-size:.82rem; line-height:1.35; padding:10px; height:100%; text-wrap:balance }
+
   .experiment { padding:6px }
   .demo-output { padding:12px }
-  .ledger, .ledger td:first-child { font-size:.84rem }
-  .ledger select { font-size:1rem }
+
   .file-list label { font-size:.82rem; gap:8px }
-  .stock .eyebrow { font-size:.64rem }
-  .lab-actions { gap:6px }
-  .lab-actions .pill { padding-inline:12px }
+
 }
 .lab-note { margin-top:16px; font-size:.91rem }
 .lab-note summary { cursor:pointer; font-weight:600 }

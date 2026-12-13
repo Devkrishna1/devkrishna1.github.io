@@ -1,10 +1,9 @@
 # Dev Krishna · Engineering portfolio
 
-[Visit the site](https://devkrishna1.github.io/) · [Try the demos](https://devkrishna1.github.io/#work)
+[Visit the site](https://devkrishna1.github.io/) · [Try the release planner](https://devkrishna1.github.io/#work)
 
-Two interactive examples use a fictional record shop. Both run locally in the browser with no server calls or persistent data.
+Select changed files to see which services need testing and deployment. The data API and import worker share validation code, while the report service is independent. Documentation changes alone require no deployment.
 
-- **Order processing:** replay orders, correct a rejected quantity and check the available stock. Successful order IDs are remembered until reset. This is an in-memory example, not a concurrent inventory service.
-- **Release planning:** select changed files to see direct and shared dependencies. The example uses a fixed dependency map and does not execute a deployment.
+The [release planner](js/lab.js) evaluates a fixed dependency map in the browser. It does not contact a deployment service or persist selections.
 
-The demo code is in [js/lab.js](js/lab.js). Run `node scripts/build.mjs` to build the static site in `dist/`. The contact service is configured separately.
+Run `node scripts/build.mjs` to build the static site in `dist/`. The contact service is configured separately.
