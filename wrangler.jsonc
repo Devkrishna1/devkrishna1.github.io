@@ -1,0 +1,30 @@
+{
+  "name": "devkrishna1-github-io",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-06",
+  "keep_vars": true,
+  "workers_dev": true,
+  "build": {
+    "command": "node scripts/build.mjs"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "observability": {
+    "enabled": false
+  },
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMIT",
+      "namespace_id": "2606120601",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ]
+}
