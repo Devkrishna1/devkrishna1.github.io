@@ -1,7 +1,10 @@
 # Dev Krishna · Engineering portfolio
 
-[View my portfolio](https://devkrishna1.github.io/)
+[Visit the site](https://devkrishna1.github.io/) · [Try the demos](https://devkrishna1.github.io/#work)
 
-A personal site built with HTML, CSS and JavaScript. The project cards can be filtered by engineering discipline.
+Two interactive examples use a fictional record shop. Both run locally in the browser with no server calls or persistent data.
 
-Run `node scripts/build.mjs` to copy the static site to `dist/`. The contact service is configured separately. Without it, visitors can still use the LinkedIn link.
+- **Order processing:** replay orders, correct a rejected quantity and check the available stock. Successful order IDs are remembered until reset. This is an in-memory example, not a concurrent inventory service.
+- **Release planning:** select changed files to see direct and shared dependencies. The example uses a fixed dependency map and does not execute a deployment.
+
+The demo code is in [js/lab.js](js/lab.js). Run `node scripts/build.mjs` to build the static site in `dist/`. The contact service is configured separately.
